@@ -34,6 +34,16 @@
 
   html {
     scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    @apply select-none;
   }
 
   body {
@@ -52,15 +62,34 @@
   background-size: 0% max(1px, 0.05em);
   transition: background-size var(--default-transition-duration) var(--ease-out);
 
-  &:hover,
+  &:active,
   &:focus-visible,
-  .group:hover &,
+  .group:active &,
   .group:focus-visible & {
     background-size: 100% max(1px, 0.05em);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    &:hover,
+    .group:hover & {
+      background-size: 100% max(1px, 0.05em);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+@utility tap-target {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(var(--spacing) * -1) calc(var(--spacing) * -2.5);
+    }
   }
 }
 
@@ -69,7 +98,7 @@
 }
 
 @utility grid-cols-intrinsic-label {
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: fit-content(50%) 1fr;
 }
 
 @utility content-bullet {
@@ -77,5 +106,6 @@
 }
 
 @theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --text-resume: 0.9375rem;
 }
