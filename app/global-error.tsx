@@ -19,7 +19,7 @@ const GlobalError = ({ error, retry }: ErrorBoundaryProps) => {
             The site failed to load. Try again, or come back in a few minutes.
           </p>
           <button
-            className="bg-foreground text-background min-h-11 cursor-pointer px-5 py-2.5 text-sm"
+            className="bg-foreground text-background min-h-11 cursor-pointer px-5 py-2.5 text-sm transition-transform ease-out active:scale-97"
             onClick={retry}
             type="button"
           >

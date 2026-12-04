@@ -8,7 +8,7 @@ const PageTitle = ({
   tabIndex?: number;
 }) => (
   <h1
-    className="col-span-full mt-16 text-7xl leading-none tracking-tight text-balance outline-none sm:mt-24 sm:text-8xl lg:text-9xl"
+    className="col-span-full mt-16 text-7xl leading-none tracking-tight text-balance wrap-break-word outline-none sm:mt-24 sm:text-8xl lg:text-9xl"
     ref={ref}
     tabIndex={tabIndex}
   >

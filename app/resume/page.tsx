@@ -28,7 +28,7 @@ const Header = () => (
               widen the track and print past the page margin instead of wrapping. */}
           <dd className="min-w-0">
             <a
-              className="decoration-muted-foreground/60 hover:decoration-foreground wrap-break-word underline underline-offset-2"
+              className="decoration-muted-foreground/60 hover:decoration-foreground active:decoration-foreground wrap-break-word underline underline-offset-2"
               href={c.href}
             >
               {c.display}
@@ -100,7 +100,10 @@ const JobEntry = ({ end, job }: { end: IsoMonth | null; job: Job }) => (
 
       <ul className="mt-2 flex flex-wrap gap-x-1.5 gap-y-1">
         {job.stack.map((t) => (
-          <li className="text-foreground/80 rounded border px-1.5 py-0.5 text-xs" key={t}>
+          <li
+            className="text-foreground/80 rounded border px-1.5 py-0.5 text-xs wrap-anywhere"
+            key={t}
+          >
             {t}
           </li>
         ))}
@@ -128,10 +131,10 @@ const ResumePage = () => (
   <>
     <main className="text-resume mx-auto max-w-3xl px-6 pt-10 leading-6 sm:px-12 sm:pt-14 print:max-w-none print:p-0">
       <nav className="text-muted-foreground mb-10 flex items-center justify-between text-sm print:hidden">
-        <Link className="hover:text-foreground" href="/">
+        <Link className="hover:text-foreground active:text-foreground" href="/">
           ← back
         </Link>
-        <ExternalLink className="hover:text-foreground" href="/resume.pdf">
+        <ExternalLink className="hover:text-foreground active:text-foreground" href="/resume.pdf">
           download as PDF →
         </ExternalLink>
       </nav>
