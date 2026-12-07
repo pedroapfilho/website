@@ -21,7 +21,7 @@ const IndexNav = () => {
               </span>
               <Link
                 aria-current={current ? "page" : undefined}
-                className="link-draw"
+                className="link-draw tap-target"
                 href={page.href}
               >
                 {page.label}

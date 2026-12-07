@@ -23,7 +23,7 @@ const UsesPage = () => (
         <dl className="flex flex-col gap-y-5 lg:gap-y-0">
           {group.sections.map((section) => (
             <div
-              className="gap-x-gutter grid grid-cols-1 text-sm leading-6 lg:grid-cols-12 lg:py-1.5"
+              className="gap-x-gutter grid grid-cols-1 text-sm leading-6 wrap-break-word lg:grid-cols-12 lg:py-1.5"
               key={section.title}
             >
               <dt className="font-bold lg:col-span-3">{section.title}</dt>
@@ -35,7 +35,7 @@ const UsesPage = () => (
                         className="group gap-x-gutter grid grid-cols-1 lg:grid-cols-9"
                         href={item.href}
                       >
-                        <span className="min-w-0 wrap-break-word lg:col-span-6">
+                        <span className="lg:col-span-6">
                           <span className="link-draw">{item.name}</span>
                         </span>
                         <HostCaption href={item.href} />

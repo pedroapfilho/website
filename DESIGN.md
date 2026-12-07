@@ -203,8 +203,8 @@ Everything is square. There is no radius anywhere in the world (`0px`): the port
 ### Draw-In Link
 
 - **Character:** the site's one authored interaction (`link-draw` utility).
-- **Style:** an ink-colored underline rendered as a background gradient at 0% width, anchored bottom-left, growing to 100% on `:hover` and `:focus-visible`, or when a parent `.group` row is hovered or focused. Its weight is `max(1px, 0.05em)`, so it thickens with the type (about 2px on the home email).
-- **Motion:** `background-size` over Tailwind's default transition duration (150ms) on the theme's `--ease-out` curve; disabled under `prefers-reduced-motion: reduce`.
+- **Style:** an ink-colored underline rendered as a background gradient at 0% width, anchored bottom-left, growing to 100% on `:hover`, `:active`, and `:focus-visible`, or when a parent `.group` row is hovered, pressed, or focused. Hover is gated behind `(hover: hover) and (pointer: fine)` so a tap never leaves the underline stuck; touch gets it while pressed. Its weight is `max(1px, 0.05em)`, so it thickens with the type (about 2px on the home email).
+- **Motion:** `background-size` over Tailwind's default transition duration (150ms) on the theme's `--ease-out` curve (`cubic-bezier(0.23, 1, 0.32, 1)`); disabled under `prefers-reduced-motion: reduce`.
 - **Focus:** the base layer's `:focus-visible` rule draws a 2px ink outline offset 4px on every focusable element; nothing sets its own outline.
 
 ### List Row (/side, /uses)

@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Host_Grotesk as hostGroteskFont } from "next/font/google";
 
 import { X_USERNAME } from "@/lib/contact";
@@ -39,12 +39,16 @@ const metadata: Metadata = {
   },
 };
 
+const viewport: Viewport = {
+  themeColor: "white",
+};
+
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html className={hostGrotesk.variable} lang="en">
     <body className="flex min-h-dvh flex-col overscroll-none antialiased">{children}</body>
   </html>
 );
 
-export { metadata };
+export { metadata, viewport };
 
 export default RootLayout;
